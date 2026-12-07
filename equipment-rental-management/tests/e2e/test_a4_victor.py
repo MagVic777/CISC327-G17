@@ -1,8 +1,7 @@
-from playwright.sync_api import expect
-
-
+import pytest
+playwright_sync = pytest.importorskip("playwright.sync_api")
+expect = playwright_sync.expect
 BASE_URL = "http://127.0.0.1:5000"
-
 
 def test_E2E_V1_add_equipment_successfully(page):
     """A user can add equipment and see it in the equipment list."""
