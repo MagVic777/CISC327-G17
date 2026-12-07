@@ -1,9 +1,6 @@
 # Equipment Rental Management (ERM)
 
-A small Flask REST API for tracking equipment, renters, and rentals. Data is
-stored **in memory** (plain Python objects, no database) and is reset every
-time the app restarts — this project is meant to run before you've covered
-databases.
+A Flask REST API and HTML web UI for tracking equipment, renters, and rentals, containerized with Docker and verified with Playwright end-to-end (E2E) tests. Data is stored **in memory** (plain Python objects, no database) and is reset every time the app restarts.
 
 ## Setup
 
@@ -14,13 +11,11 @@ pip install -r requirements.txt
 python run.py
 ```
 
-The API runs at `http://127.0.0.1:5000`.
+The app runs at `http://localhost:5000` (or `http://127.0.0.1:5000`).
 
 ## Web UI
 
-Open `http://127.0.0.1:5000/` in a browser for a basic HTML front end (plain
-forms and tables, no JavaScript) to add/delete equipment and renters, and
-check equipment in/out:
+Open `http://localhost:5000/` in a browser for a basic HTML front end (plain forms and tables, no JavaScript) to add/delete equipment and renters, and check equipment in/out:
 
 | Page | Path |
 |---|---|
@@ -29,8 +24,7 @@ check equipment in/out:
 | Renters | `/ui/renters` |
 | Rentals | `/ui/rentals` |
 
-This UI is separate from the JSON API below — it's there so you can see the
-app working without a REST client, and calls the same in-memory store.
+This UI calls the same in-memory store as the JSON API below.
 
 ## Entities
 
@@ -58,9 +52,47 @@ app working without a REST client, and calls the same in-memory store.
 | GET | `/rentals/overdue` | Report unreturned rentals whose due date is before today |
 | POST | `/rentals/<id>/return-reminder` | Attempt to send the renter a return reminder for an active rental |
 
-## Tests
+## Docker Containerization
+
+### Build & Run Locally
+From `equipment-rental-management/`:
 
 ```bash
-pytest
+docker build -t cisc327-a4 .
+docker run --rm -p 5000:5000 cisc327-a4
 ```
 
+### Docker Hub Image
+Public image repository: `https://hub.docker.com/r/garvellial/cisc327-a4` (`garvellial/cisc327-a4:latest`)
+
+```bash
+docker pull garvellial/cisc327-a4:latest
+docker run --rm -p 5000:5000 garvellial/cisc327-a4:latest
+```
+
+## Tests
+
+### Unit & Integration Tests
+```bash
+python -m pytest -v --cov=app --cov-report term-missing
+```
+
+### Playwright E2E Tests (Against Docker Container)
+Install Playwright and Chromium in your virtual environment if not already installed:
+
+```bash
+pip install playwright pytest-playwright
+python -m playwright install chromium
+```
+
+Start the container in one terminal:
+
+```bash
+docker run --rm -p 5000:5000 cisc327-a4
+```
+
+In a second terminal (with `.venv` activated), run the E2E tests:
+
+```bash
+python -m pytest tests/e2e -v --headed
+```
