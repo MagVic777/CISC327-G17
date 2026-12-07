@@ -1,5 +1,9 @@
 import uuid
-from playwright.sync_api import Page, expect
+import pytest
+
+playwright_sync = pytest.importorskip("playwright.sync_api")
+Page = playwright_sync.Page
+expect = playwright_sync.expect
 
 BASE_URL = "http://127.0.0.1:5000"
 
