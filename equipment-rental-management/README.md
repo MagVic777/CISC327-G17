@@ -70,6 +70,12 @@ docker pull garvellial/cisc327-a4:latest
 docker run --rm -p 5000:5000 garvellial/cisc327-a4:latest
 ```
 
+Victor's docker repo: `https://hub.docker.com/r/magvic777/cisc327-a4`
+```bash
+docker pull magvic777/cisc327-a4:latest
+docker run --rm -p 5000:5000 magvic777/cisc327-a4:latest
+```
+
 ## Tests
 
 ### Unit & Integration Tests
